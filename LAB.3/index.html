@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>LAB.3 - CSS | Molham Waleed</title>
+
+    <!-- 1) External CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- 2) Embedded (internal) CSS -->
+    <style>
+      /* same selector as in style.css, but this one is defined later */
+      h1 {
+        color: darkred;
+      }
+
+      /* descendant selector: only images inside .profile */
+      .profile img {
+        width: 180px;
+        border: 4px solid #2e7d32;
+        border-radius: 12px;
+        padding: 4px;
+      }
+
+      .note {
+        background: #f1f8e9;
+        padding: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>LAB.3 - CSS Practice</h1>
+    <p>Molham Waleed &mdash; 2338908 &mdash; CPIT-405</p>
+
+    <h2>1. Three ways to add CSS</h2>
+    <ul>
+      <li><strong>External:</strong> <code>style.css</code> sets the page font and makes the h1 navy.</li>
+      <li><strong>Embedded:</strong> the <code>&lt;style&gt;</code> block also sets the h1 color to dark red.
+        It comes after the <code>&lt;link&gt;</code>, so it wins and the title shows in dark red.</li>
+      <li><strong>Inline:</strong> the next paragraph has a <code>style</code> attribute.</li>
+    </ul>
+    <p class="note" style="color: teal;">
+      This paragraph is teal because of an inline style. Inline styles have the highest
+      priority, so they override both the external and the embedded CSS.
+    </p>
+
+    <h2>2. Styling an image with a descendant selector</h2>
+    <div class="profile">
+      <img src="images/football.svg" alt="Football pitch" />
+      <p>This image is inside <code>div.profile</code>, so <code>.profile img</code> gives it the green border.</p>
+    </div>
+    <p>This one is outside the div, so the same rule does not touch it:</p>
+    <img src="images/football.svg" alt="Football pitch without border" width="120" />
+
+    <h2>3. Selector priority with four spans</h2>
+    <p>Hover over each word to see its hover color.</p>
+    <p>
+      <span>Bench</span> &nbsp;
+      <span class="team">Ittihad</span> &nbsp;
+      <span class="team" id="score">Goal</span> &nbsp;
+      <span class="team captain" style="color: red;">Captain</span>
+    </p>
+
+    <table>
+      <caption>Computed and hover colors of the four spans</caption>
+      <tr>
+        <th>Span</th>
+        <th>Selectors that match</th>
+        <th>Winning rule</th>
+        <th>Computed color</th>
+        <th>Hover color</th>
+      </tr>
+      <tr>
+        <td>Bench</td>
+        <td><code>span</code></td>
+        <td>element <code>span</code></td>
+        <td>gray &ndash; rgb(128, 128, 128)</td>
+        <td>black &ndash; rgb(0, 0, 0)</td>
+      </tr>
+      <tr>
+        <td>Ittihad</td>
+        <td><code>span</code>, <code>.team</code></td>
+        <td>class <code>.team</code></td>
+        <td>green &ndash; rgb(0, 128, 0)</td>
+        <td>darkgreen &ndash; rgb(0, 100, 0)</td>
+      </tr>
+      <tr>
+        <td>Goal</td>
+        <td><code>span</code>, <code>.team</code>, <code>#score</code></td>
+        <td>id <code>#score</code></td>
+        <td>blue &ndash; rgb(0, 0, 255)</td>
+        <td>orange &ndash; rgb(255, 165, 0)</td>
+      </tr>
+      <tr>
+        <td>Captain</td>
+        <td><code>span</code>, <code>.team</code>, <code>.captain</code>, inline style</td>
+        <td>inline <code>style</code></td>
+        <td>red &ndash; rgb(255, 0, 0)</td>
+        <td>purple &ndash; rgb(128, 0, 128), because of <code>!important</code></td>
+      </tr>
+    </table>
+
+    <h3>What the table shows</h3>
+    <p>
+      Each span gets more selectors than the one before it, and the most specific one wins:
+      element &lt; class &lt; id &lt; inline. On hover, <code>.team:hover</code> is not enough
+      for "Goal" because the id is stronger, so it needs its own <code>#score:hover</code> rule.
+      "Captain" keeps its inline red against every normal rule, and only the
+      <code>!important</code> on <code>.captain:hover</code> manages to change it.
+    </p>
+  </body>
+</html>

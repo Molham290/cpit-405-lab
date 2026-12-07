@@ -1,0 +1,52 @@
+/* External CSS - linked in the <head> before the <style> block */
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 30px;
+}
+
+/* the embedded <style> also sets h1 color, and it comes last so it wins */
+h1 {
+  color: navy;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #555;
+  padding: 6px 12px;
+}
+
+/* ---------- the four spans ---------- */
+
+/* element selector (0,0,1) - lowest priority */
+span {
+  color: gray;
+  font-weight: bold;
+}
+span:hover {
+  color: black;
+}
+
+/* class selector (0,1,0) beats the element selector */
+.team {
+  color: green;
+}
+.team:hover {
+  color: darkgreen;
+}
+
+/* id selector (1,0,0) beats the class, so .team:hover can't change it */
+#score {
+  color: blue;
+}
+#score:hover {
+  color: orange;
+}
+
+/* inline style beats everything above, only !important can override it */
+.captain:hover {
+  color: purple !important;
+}
