@@ -1,0 +1,167 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eceff1;
+  color: #263238;
+}
+
+header {
+  background: #263238;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  border-bottom: 5px solid #ff6f00;
+}
+
+header h1 {
+  margin: 0 0 6px;
+}
+
+form {
+  max-width: 650px;
+  margin: 25px auto;
+  background: white;
+  padding: 20px 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+fieldset {
+  border: 1px solid #b0bec5;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  padding: 12px 16px;
+}
+
+legend {
+  font-weight: bold;
+  color: #ff6f00;
+  padding: 0 6px;
+}
+
+/* labels and fields stacked on top of each other */
+label {
+  display: block;
+  margin: 10px 0 4px;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #90a4ae;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+/* highlight the field the user is typing in */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #ff6f00;
+  background: #fff8e1;
+}
+
+/* mark required fields with an orange left border */
+input:required,
+select:required {
+  border-left: 4px solid #ff6f00;
+}
+
+.hint {
+  font-size: 14px;
+  color: #607d8b;
+  margin-top: 0;
+}
+
+.group-title {
+  font-weight: bold;
+  margin: 10px 0 4px;
+}
+
+/* radio buttons and checkboxes sit on the same line as their label */
+.choices label {
+  display: inline;
+  font-weight: normal;
+  margin-right: 15px;
+}
+
+/* parts table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: #263238;
+  color: white;
+  text-align: left;
+}
+
+th, td {
+  padding: 8px;
+  border-bottom: 1px solid #cfd8dc;
+}
+
+tr:nth-child(even) {
+  background: #f5f5f5;
+}
+
+td label {
+  display: inline;
+  margin: 0;
+  font-weight: normal;
+}
+
+td input[type="number"] {
+  width: 80px;
+}
+
+.buttons {
+  text-align: center;
+}
+
+input[type="submit"],
+input[type="reset"] {
+  padding: 10px 24px;
+  margin: 0 6px;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+input[type="submit"] {
+  background: #ff6f00;
+  color: white;
+}
+
+input[type="submit"]:hover {
+  background: #e65100;
+}
+
+input[type="reset"] {
+  background: #cfd8dc;
+}
+
+input[type="reset"]:hover {
+  background: #b0bec5;
+}
+
+footer {
+  text-align: center;
+  font-size: 13px;
+  color: #78909c;
+  padding-bottom: 20px;
+}
