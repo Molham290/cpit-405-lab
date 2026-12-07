@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LAB.7 - Giphy Image Search | Molham Waleed</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>GIF Search</h1>
+      <p>LAB.7 &mdash; Molham Waleed (2338908) &mdash; Giphy API with XHR, fetch and async/await</p>
+
+      <div class="search-bar">
+        <input type="text" placeholder="Search GIFs... e.g. basketball" value="basketball" />
+        <select id="limit">
+          <option value="6">6 results</option>
+          <option value="12" selected>12 results</option>
+          <option value="24">24 results</option>
+        </select>
+      </div>
+
+      <div class="buttons">
+        <button id="xhrSearch" type="button">Search using XHR</button>
+        <button id="fetchSearch" type="button">Search using fetch</button>
+        <button id="fetchAsyncAwaitSearch" type="button">Search using fetch async/await</button>
+      </div>
+    </header>
+
+    <main>
+      <p id="status" class="status">Type a keyword and pick one of the three methods.</p>
+      <div id="searchResults"></div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
