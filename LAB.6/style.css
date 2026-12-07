@@ -1,0 +1,199 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f2f5;
+  color: #1c1e21;
+}
+
+header {
+  background: #1d428a;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  border-bottom: 5px solid #c8102e;
+}
+
+header h1 {
+  margin: 0 0 6px;
+}
+
+header p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+main {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+
+.post,
+.comments {
+  background: white;
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.tag {
+  display: inline-block;
+  background: #fde8eb;
+  color: #c8102e;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+
+.post h2 {
+  margin: 10px 0;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+/* ---------- like / dislike ---------- */
+.votes {
+  display: flex;
+  gap: 10px;
+}
+
+.votes button {
+  flex: 1;
+  padding: 10px;
+  background: #e4e6eb;
+  font-weight: bold;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.votes button:hover {
+  background: #d8dadf;
+}
+
+.votes button:active {
+  transform: scale(0.96);
+}
+
+#likeBtn.chosen {
+  background: #1d428a;
+  color: white;
+}
+
+#dislikeBtn.chosen {
+  background: #c8102e;
+  color: white;
+}
+
+.message {
+  font-size: 14px;
+  color: #65676b;
+  margin-bottom: 0;
+}
+
+/* ---------- comments ---------- */
+.comments h3 {
+  margin-top: 0;
+}
+
+#commentForm input,
+#commentForm textarea {
+  display: block;
+  width: 100%;
+  padding: 9px;
+  margin-bottom: 8px;
+  border: 1px solid #ccd0d5;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+#commentForm input:focus,
+#commentForm textarea:focus {
+  outline: none;
+  border-color: #1d428a;
+}
+
+#commentForm button {
+  background: #1d428a;
+  color: white;
+  padding: 9px 18px;
+}
+
+#commentForm button:hover {
+  background: #163570;
+}
+
+#commentList {
+  list-style: none;
+  padding: 0;
+}
+
+#commentList li {
+  background: #f0f2f5;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+}
+
+.comment-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.date {
+  font-size: 12px;
+  color: #65676b;
+}
+
+.delete-btn {
+  margin-left: auto;
+  background: transparent;
+  color: #c8102e;
+  font-size: 13px;
+}
+
+.delete-btn:hover {
+  text-decoration: underline;
+}
+
+#commentList p {
+  margin: 6px 0 0;
+  white-space: pre-wrap; /* keep line breaks the user typed */
+}
+
+.hint {
+  font-size: 13px;
+  color: #65676b;
+}
+
+.hidden {
+  display: none;
+}
+
+.reset-box {
+  text-align: center;
+}
+
+#resetBtn {
+  background: transparent;
+  color: #c8102e;
+  border: 1px solid #c8102e;
+  padding: 8px 14px;
+}
+
+#resetBtn:hover {
+  background: #c8102e;
+  color: white;
+}

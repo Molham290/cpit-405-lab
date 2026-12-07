@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LAB.6 - Like / Dislike with Cookies | Molham Waleed</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Fan Corner</h1>
+      <p>LAB.6 &mdash; Molham Waleed (2338908) &mdash; votes and comments are saved in cookies</p>
+    </header>
+
+    <main>
+      <article class="post">
+        <span class="tag">NBA 2023-24</span>
+        <h2>Nikola Jokic wins his third MVP</h2>
+        <p>
+          Jokic averaged 26.4 points, 12.4 rebounds and 9.0 assists and took home his third
+          MVP award. Did he deserve it over Shai Gilgeous-Alexander and Luka Doncic?
+        </p>
+
+        <div class="votes">
+          <button id="likeBtn" type="button">👍 Like <span id="likeCount">0</span></button>
+          <button id="dislikeBtn" type="button">👎 Dislike <span id="dislikeCount">0</span></button>
+        </div>
+        <p id="voteMessage" class="message"></p>
+      </article>
+
+      <section class="comments">
+        <h3>Comments (<span id="commentCount">0</span>)</h3>
+
+        <form id="commentForm">
+          <input type="text" id="commenterName" placeholder="Your name" maxlength="30" required />
+          <textarea id="commentText" rows="3" placeholder="Write a comment..." maxlength="200" required></textarea>
+          <button type="submit">Post comment</button>
+        </form>
+
+        <ul id="commentList"></ul>
+        <p id="noComments" class="hint">No comments yet. Be the first one!</p>
+      </section>
+
+      <div class="reset-box">
+        <button id="resetBtn" type="button">Clear my vote and comments</button>
+        <p class="hint">This deletes the cookies so you can try the page again from the start.</p>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
