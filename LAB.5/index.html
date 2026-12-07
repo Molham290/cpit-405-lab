@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LAB.5 - NBA Player Stats Dashboard | Molham Waleed</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>NBA Player Stats Dashboard</h1>
+        <p>LAB.5 &mdash; Molham Waleed (2338908) &mdash; 2023-24 regular season averages</p>
+      </div>
+      <button id="themeBtn" type="button">Dark mode</button>
+    </header>
+
+    <main>
+      <!-- summary cards, filled by JS -->
+      <section id="summary" class="cards"></section>
+
+      <section class="controls">
+        <input type="text" id="searchBox" placeholder="Search player... (Esc to clear)" />
+        <select id="positionFilter">
+          <option value="all">All positions</option>
+          <option value="PG">PG</option>
+          <option value="SG">SG</option>
+          <option value="SF">SF</option>
+          <option value="PF">PF</option>
+          <option value="C">C</option>
+        </select>
+        <select id="teamFilter">
+          <option value="all">All teams</option>
+          <!-- team options are added by JS from the data -->
+        </select>
+      </section>
+
+      <div class="layout">
+        <section class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th data-key="name">Player</th>
+                <th data-key="team">Team</th>
+                <th data-key="position">Pos</th>
+                <th data-key="points">PTS</th>
+                <th data-key="rebounds">REB</th>
+                <th data-key="assists">AST</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="playersBody"></tbody>
+          </table>
+          <p id="noResults" class="hidden">No players match your search.</p>
+          <p class="hint">Click a column header to sort, click a row to see the player card.</p>
+        </section>
+
+        <aside>
+          <div id="playerCard" class="player-card">
+            <p class="hint">Select a player from the table.</p>
+          </div>
+
+          <form id="addForm">
+            <h3>Add a player</h3>
+            <input type="text" id="newName" placeholder="Name" required />
+            <input type="text" id="newTeam" placeholder="Team (e.g. LAL)" maxlength="3" required />
+            <select id="newPosition" required>
+              <option value="">Position</option>
+              <option>PG</option>
+              <option>SG</option>
+              <option>SF</option>
+              <option>PF</option>
+              <option>C</option>
+            </select>
+            <input type="number" id="newPoints" placeholder="PTS" min="0" max="60" step="0.1" required />
+            <input type="number" id="newRebounds" placeholder="REB" min="0" max="30" step="0.1" required />
+            <input type="number" id="newAssists" placeholder="AST" min="0" max="20" step="0.1" required />
+            <button type="submit">Add player</button>
+          </form>
+        </aside>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
